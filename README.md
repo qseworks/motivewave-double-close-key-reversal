@@ -1,6 +1,8 @@
 # Double-Close Key Reversal for MotiveWave
 
-Mark Jeffrey Kennedy’s **Double-Close Key Reversal (DCKR)** and its **outside-bar combination** on a price chart. The study waits for the reversal bar to close. Each qualifying bar gets one classification, with an optional marker and an independently configurable alert.
+[**Download the v1.0.0 JAR**](https://github.com/qseworks/motivewave-double-close-key-reversal/releases/download/v1.0.0/double-close-key-reversal.jar) · [Release notes and checksum](https://github.com/qseworks/motivewave-double-close-key-reversal/releases/tag/v1.0.0) · [Installation](#add-it-to-a-chart)
+
+This MotiveWave study marks Jeffrey Kennedy’s **Double-Close Key Reversal (DCKR)** and its **outside-bar combination** when the reversal bar closes. Each qualifying bar gets one classification. You can customize markers and enable alerts separately for each direction and variant.
 
 ![Four synthetic three-bar examples. Teal markers sit below bullish reversals and coral markers above bearish reversals. Triangles mark standard reversals and diamonds mark outside combinations.](docs/examples.png)
 
@@ -8,7 +10,7 @@ The chart uses [synthetic examples](fixtures/examples.csv) and MotiveWave’s ma
 
 ## Add it to a chart
 
-1. Start with the tested `double-close-key-reversal.jar` or [build it locally](#build-and-test).
+1. Download [double-close-key-reversal.jar](https://github.com/qseworks/motivewave-double-close-key-reversal/releases/download/v1.0.0/double-close-key-reversal.jar) from the [v1.0.0 release](https://github.com/qseworks/motivewave-double-close-key-reversal/releases/tag/v1.0.0) or [build it locally](#build-and-test). The prebuilt JAR is ready to import.
 2. Open **Study → All Studies → Import** and select the JAR. See MotiveWave’s [custom study instructions](https://docs.motivewave.com/knowledge-base/study/add-a-custom-study).
 3. Find **Double-Close Key Reversal (DCKR)** under **Price Patterns** or search for **DCKR**. Add it to a price chart.
 4. Under **General → Patterns → Show**, choose **Both** (default), **Standard only (non-outside)** or **Outside only**. An outside combination appears once in Both mode and is excluded in Standard only.
@@ -59,11 +61,15 @@ The default run compiles the study, packages it, tests that exact JAR and writes
 
 ### Verification
 
-Tested with MotiveWave 7.1.7 libraries and JDK 26 targeting Java 25. The discovery test opens the JAR with the installed SDK first on the classpath, checks the study annotation and descriptors, and rejects unexpected contents. The classifier checks 6,145 cases, including a five-price grid, strict boundary ties and invalid data.
+**MotiveWave 7.1.7** loaded the study from its extensions folder. All three modes matched an independent calculation on 149 completed daily bars. The sample included 5 standard reversals, 18 outside combinations and 126 bars with no pattern. The test covered historical calculations. Live notification delivery and alert timing on a live chart remain unverified.
 
-The callback tests exercise all six fixtures in each mode, loading and corrections, repeated and provisional closes, marker settings, replay, and independent signal handling. They supply synthetic data and a test-only settings adapter over the SDK’s `SettingsBase` because desktop theme initialization requires an open workspace. The SDK lays out and draws the four markers in the illustration. These checks run offline. Desktop import, real chart event timing and notification delivery still need an in-app check.
+**Offline tests** use JDK 26 targeting Java 25. The discovery test opens the JAR with the installed SDK first on the classpath, checks the study annotation and descriptors, and rejects unexpected contents. The classifier checks 6,145 cases, including a five-price grid, strict boundary ties and invalid data.
 
-For an in-app check, use a temporary offline chart and local notifications only.
+The callback tests exercise all six fixtures in each mode, loading and corrections, repeated and provisional closes, marker settings, replay, and independent signal handling. They supply synthetic data and a test-only settings adapter over the SDK’s `SettingsBase` because desktop theme initialization requires an open workspace. The SDK lays out and draws the four markers in the illustration.
+
+### Check the study in replay
+
+Use a temporary offline chart and local notifications only.
 
 1. Load at least three bars, add the study, and confirm that history draws without a burst of alerts.
 2. Compare each marked bar with its two predecessors. Switching between the two single-variant modes should divide the markers seen in Both with no overlap.
