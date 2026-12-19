@@ -1,0 +1,10 @@
+/build/
+/dist/
+.DS_Store
+*.class
+*.jar
+*.zip
+*.log
+.idea/
+.vscode/
+*.iml
