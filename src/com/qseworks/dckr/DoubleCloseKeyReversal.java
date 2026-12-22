@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @StudyHeader(
-    namespace = "com.qseworks", id = "QSE_DCKR", menu = "Price Patterns",
+    namespace = "com.qseworks", id = "QSE_DCKR", menu = "qseworks",
     name = "Double-Close Key Reversal (DCKR)", label = "DCKR",
     desc = "Marks completed double-close key reversals and their outside-bar combinations.",
     overlay = true, signals = true, supportsBarUpdates = false, barUpdatesByDefault = false)

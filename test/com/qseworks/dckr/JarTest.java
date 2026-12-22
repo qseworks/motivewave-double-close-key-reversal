@@ -35,6 +35,7 @@ public final class JarTest {
         var header = type.getAnnotation(StudyHeader.class);
         if (header == null) continue;
         count++;
+        if (!header.menu().equals("qseworks")) throw new AssertionError("Study menu");
         if (!header.id().equals("QSE_DCKR") || !header.overlay() || !header.signals()
             || header.strategy() || header.supportsBarUpdates()) throw new AssertionError("Study header");
         var study = type.asSubclass(Study.class).getConstructor().newInstance();

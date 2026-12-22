@@ -12,7 +12,7 @@ The chart uses [synthetic examples](fixtures/examples.csv) and MotiveWave’s ma
 
 1. Download [double-close-key-reversal.jar](https://github.com/qseworks/motivewave-double-close-key-reversal/releases/download/v1.0.0/double-close-key-reversal.jar) from the [v1.0.0 release](https://github.com/qseworks/motivewave-double-close-key-reversal/releases/tag/v1.0.0) or [build it locally](#build-and-test). The prebuilt JAR is ready to import.
 2. Open **Study → All Studies → Import** and select the JAR. See MotiveWave’s [custom study instructions](https://docs.motivewave.com/knowledge-base/study/add-a-custom-study).
-3. Find **Double-Close Key Reversal (DCKR)** under **Price Patterns** or search for **DCKR**. Add it to a price chart.
+3. Choose **Study → qseworks → Double-Close Key Reversal (DCKR)** in the local build. For the published v1.0.0 JAR, search for **DCKR** in **All Studies**. Add it to a price chart.
 4. Under **General → Patterns → Show**, choose **Both** (default), **Standard only (non-outside)** or **Outside only**. An outside combination appears once in Both mode and is excluded in Standard only.
 5. Customize the four shapes, sizes, colors and visibility under **Markers**. In **Signals**, enable only the alerts you want. Hiding a marker leaves its signal available. Changing the mode filters markers, signals and the exported code together.
 
@@ -61,9 +61,9 @@ The default run compiles the study, packages it, tests that exact JAR and writes
 
 ### Verification
 
-**MotiveWave 7.1.7** loaded the study from its extensions folder. All three modes matched an independent calculation on 149 completed daily bars. The sample included 5 standard reversals, 18 outside combinations and 126 bars with no pattern. The test covered historical calculations. Live notification delivery and alert timing on a live chart remain unverified.
+Before the menu change, **MotiveWave 7.1.7** loaded the study from its extensions folder. All three modes matched an independent calculation on 149 completed daily bars. The sample included 5 standard reversals, 18 outside combinations and 126 bars with no pattern. The test covered historical calculations. Live notification delivery and alert timing on a live chart remain unverified.
 
-**Offline tests** use JDK 26 targeting Java 25. The discovery test opens the JAR with the installed SDK first on the classpath, checks the study annotation and descriptors, and rejects unexpected contents. The classifier checks 6,145 cases, including a five-price grid, strict boundary ties and invalid data.
+**Offline tests** use JDK 26 targeting Java 25. The discovery test opens the JAR with the installed SDK first on the classpath, checks the `qseworks` menu, other study metadata and descriptors, and rejects unexpected contents. The classifier checks 6,145 cases, including a five-price grid, strict boundary ties and invalid data.
 
 The callback tests exercise all six fixtures in each mode, loading and corrections, repeated and provisional closes, marker settings, replay, and independent signal handling. They supply synthetic data and a test-only settings adapter over the SDK’s `SettingsBase` because desktop theme initialization requires an open workspace. The SDK lays out and draws the four markers in the illustration.
 
